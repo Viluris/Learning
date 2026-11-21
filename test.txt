@@ -1,5 +1,1 @@
-Hello World!
-New line for new commit!
-
-
-THIS IS NEW NEW LINE!!!!
+Fixed file
