@@ -1,2 +1,0 @@
-Changet text for test bash scrypt
-Доработка со стешем в другой ветке
