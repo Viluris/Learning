@@ -1,0 +1,76 @@
+apiVersion : apps/v1
+kind: Deployment
+metadata:
+  name: my-web-deployment-autoscaling
+  labels:
+    app  : my-phpv-application
+    owner: Viluris
+    env  : prod
+spec:
+  selector:
+    matchLabels:
+      project: god
+  template:
+    metadata:
+      labels:
+        project: god
+    spec:
+      containers:
+        - name : my-web
+          image: viluris/php_version:latest
+          ports:
+            - containerPort: 80
+
+        - name : just-redis
+          image: tomcat:latest
+          ports:
+            - containerPort: 8080
+
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: my-autoscaling
+spec:
+    scaleTargetRef:
+      apiVersion: apps/v2
+      kind: Deployment
+      name: my-web-deployment-autoscaling
+    minReplicas: 2
+    maxReplicas: 6
+    metrics:
+    - type: Resource
+      resource:
+        name: god
+        target:
+          type: Utilization
+          averageUtilization: 80
+    - type: Resource
+      resource:
+        name: memory
+        target:
+          type: Utilization
+          averageUtilization: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name   : my-service
+  labels :
+    env  : prod
+    owner: Viluris
+spec:
+  type: LoadBalancer
+  selector:
+     project: god
+  ports:
+    - name      : my-application
+      protocol  : TCP
+      port      : 80
+      targetPort: 80
+
+    - name      : tomcat
+      protocol  : TCP
+      port      : 8888
+      targetPort: 8080
+
