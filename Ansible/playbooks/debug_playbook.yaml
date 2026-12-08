@@ -1,0 +1,29 @@
+---
+- name: Some random debugs for learn how it works :D
+  hosts: MY_SERVERS
+  become: yes
+
+  vars:
+    favorite_music_genre : R&B
+    message1             : Hello
+    message2             : World
+    secret               : I don't like R&B
+
+  tasks:
+
+  - name: Output favorite genre of music
+    debug:
+      var: favorite_music_genre
+
+  - name: Greetings
+    debug:
+      msg: "{{ message1 }} {{ message2 }} from {{ owner }}"
+
+  - set_fact:
+      full_proposal: "{{ message1 }} bratuha, my name is {{ owner }}, i tell everyone that i like {{ favorite_music_genre }} but my sercret - {{ secret }}"
+
+  - debug:
+      var: full_proposal
+
+  - debug:
+      var: ansible_facts['loadavg']['1m']
