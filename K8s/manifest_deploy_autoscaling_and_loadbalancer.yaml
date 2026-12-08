@@ -21,7 +21,7 @@ spec:
           ports:
             - containerPort: 80
 
-        - name : just-redis
+        - name : just-tomcat
           image: tomcat:latest
           ports:
             - containerPort: 8080
