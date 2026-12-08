@@ -1,0 +1,23 @@
+
+[MY_PROD_SERVERS]
+linuxS  ansible_host=192.168.0.158 ansible_user=vboxuser
+
+[CLIENT_SERVERS]
+client1 ansible_host=192.168.0.18 ansible_user=client
+client2 ansible_host=192.168.0.212 ansible_user=client2 
+
+[IT_SERVERS]
+172.31.8.15
+172.31.8.16
+
+[PROD_SERVERS]
+192.168.1.10
+192.168.1.20
+
+[MY_SERVERS:children]
+MY_PROD_SERVERS
+CLIENT_SERVERS
+
+[NOT_MY_SERVERS:children]
+IT_SERVERS
+PROD_SERVERS

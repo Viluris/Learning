@@ -1,0 +1,9 @@
+---
+- name  : Test Connection to my servers
+  hosts : MY_SERVERS
+  become: yes
+
+  tasks:
+
+  - name: Ping MY servers
+    ping:

@@ -1,0 +1,9 @@
+---
+- name  : Test Connection to not my servers
+  hosts : NOT_MY_SERVERS
+  become: yes
+
+  tasks:
+
+  - name: Ping NOT MY servers
+    ping:

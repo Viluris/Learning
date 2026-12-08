@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сервер работает</title>
+<style>
+  :root {
+    --ink: #0e1a3d;
+    --cobalt: #1f4fff;
+    --paper: #f5f7ff;
+    --muted: #b9c6ff;
+    --ok: #3ddc84;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--cobalt);
+    color: var(--paper);
+    font-family: "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    padding: clamp(20px, 5vw, 64px);
+    gap: 32px;
+  }
+  main {
+    align-self: center;
+    max-width: 1100px;
+  }
+  h1 {
+    margin: 0 0 24px;
+    font-size: clamp(3rem, 13vw, 9rem);
+    line-height: .92;
+    font-weight: 800;
+    letter-spacing: -.045em;
+  }
+  .lead {
+    margin: 0 0 40px;
+    max-width: 34ch;
+    font-size: clamp(1.1rem, 2.4vw, 1.5rem);
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  .tag {
+    display: inline-block;
+    min-width: min(100%, 420px);
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 6px;
+    padding: 20px 24px;
+    border-left: 8px solid var(--ok);
+  }
+  dl { margin: 0; display: grid; gap: 14px; }
+  dt { font-size: .85rem; color: #4a5788; margin-bottom: 2px; }
+  dd { margin: 0; font-size: 1.25rem; font-weight: 700; overflow-wrap: anywhere; }
+  footer { font-size: .95rem; color: var(--muted); }
+</style>
+</head>
+<body>
+  <main>
+    <h1>Сервер работает</h1>
+    <p class="lead">Эту страницу на Apache развернул Ansible.</p>
+
+    <div class="tag">
+      <dl>
+        <div>
+          <dt>Адрес, по которому вы открыли страницу</dt>
+          <dd id="host">…</dd>
+        </div>
+        <div>
+          <dt>Протокол</dt>
+          <dd id="proto">…</dd>
+        </div>
+        <div>
+          <dt>Время на вашем устройстве</dt>
+          <dd id="clock">…</dd>
+        </div>
+      </dl>
+    </div>
+  </main>
+
+  <footer>Apache2 на Ubuntu</footer>
+
+<script>
+  document.getElementById('host').textContent = location.host || 'локальный файл';
+  document.getElementById('proto').textContent = location.protocol.replace(':', '').toUpperCase() || 'FILE';
+  const clock = document.getElementById('clock');
+  function tick() { clock.textContent = new Date().toLocaleTimeString('ru-RU'); }
+  tick();
+  setInterval(tick, 1000);
+</script>
+</body>
+</html>

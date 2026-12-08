@@ -1,0 +1,41 @@
+---
+- name  : Install Apache and delete plocate to MY Servers
+  hosts : MY_SERVERS
+  become: yes
+
+  vars:
+    source_file: ../site/index.html
+    destin_file: /var/www/html
+
+  tasks:
+   - name: Install Apache WebServer
+     ansible.builtin.apt:
+       name        : apache2
+       state       : latest
+       update_cache: true
+
+   - name: Copy index.html
+     ansible.builtin.copy:
+         src : "{{ source_file }}"
+         dest: "{{ destin_file }}"
+         mode: "0777"
+     notify: Restart Apache
+
+   - name: Start and enable Apache
+     ansible.builtin.service:
+       name   : apache2
+       state  : started
+       enabled: true
+
+   - name: Install command Locate
+     ansible.builtin.apt:
+       name : plocate
+       state: latest
+
+
+  handlers:
+  - name: Restart Apache
+    ansible.builtin.service:
+      name : apache2
+      state: restarted
+   
