@@ -41,7 +41,7 @@ spec:
     metrics:
     - type: Resource
       resource:
-        name: god
+        name: cpu
         target:
           type: Utilization
           averageUtilization: 80
