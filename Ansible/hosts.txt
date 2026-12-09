@@ -1,10 +1,12 @@
 
 [MY_PROD_SERVERS]
-linuxS  ansible_host=192.168.0.158 ansible_user=vboxuser owner=vboxuser
+#linuxS  ansible_host=192.168.0.158 ansible_user=vboxuser owner=vboxuser
 
 [CLIENT_SERVERS]
-client1 ansible_host=192.168.0.18 ansible_user=client owner=client1
+client1 ansible_host=192.168.0.18 ansible_user=client owner=client
 client2 ansible_host=192.168.0.212 ansible_user=client2 owner=client2
+redhat ansible_host=192.168.0.52 ansible_user=root
+
 
 [IT_SERVERS]
 172.31.8.15

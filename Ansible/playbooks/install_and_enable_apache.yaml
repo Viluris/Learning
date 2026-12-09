@@ -1,41 +1,88 @@
 ---
-- name  : Install Apache and delete plocate to MY Servers
+- name  : Install Apache and set images to MY Servers
   hosts : MY_SERVERS
   become: yes
 
   vars:
-    source_file: ../site/index.html
-    destin_file: /var/www/html
+    source_folder: ../site/
+    destin_folder: /var/www/html
 
   tasks:
-   - name: Install Apache WebServer
-     ansible.builtin.apt:
-       name        : apache2
-       state       : latest
-       update_cache: true
 
-   - name: Copy index.html
-     ansible.builtin.copy:
-         src : "{{ source_file }}"
-         dest: "{{ destin_file }}"
-         mode: "0777"
-     notify: Restart Apache
+  - block: #=========Block for DEBIAN=========#
 
-   - name: Start and enable Apache
-     ansible.builtin.service:
-       name   : apache2
-       state  : started
-       enabled: true
+    - name: Install Apache WebServer
+      ansible.builtin.apt:
+        name        : apache2
+        state       : latest
+        update_cache: true
 
-   - name: Install command Locate
-     ansible.builtin.apt:
-       name : plocate
-       state: latest
+    - name: Start and enable Apache
+      ansible.builtin.service:
+        name   : apache2
+        state  : started
+        enabled: true
+
+    - name: Install some tools
+      ansible.builtin.apt:
+        name : "{{ item }}"
+        state: latest
+      loop:
+        - git
+        - zip
+        - unzip
+
+    when: ansible_facts['os_family'] == "Debian"
+
+
+  - block: #=========Block for REDHAT=======#
+
+    - name: Install Apache WebServer
+      ansible.builtin.yum:
+        name        : httpd
+        state       : latest
+        update_cache: true
+
+    - name: Start and enable Apache
+      ansible.builtin.service:
+        name   : httpd
+        state  : started
+        enabled: true
+
+    - name: Install some tools
+      ansible.builtin.yum:
+        name : "{{ item  }}"
+        state: latest
+      loop:
+        - git
+        - zip
+        - unzip
+
+    when: ansible_facts['os_family'] == "RedHat"
+
+  - name: Copy HomePage to Servers
+    ansible.builtin.copy:
+         src : "{{ item }}"
+         dest: "{{ destin_folder }}"
+         mode: "0644"
+    with_fileglob:
+       - ../site/*
+       - ../site/images/*
+    notify:
+      - Restart Apache Debian
+      - Restart Apache RedHat
 
 
   handlers:
-  - name: Restart Apache
-    ansible.builtin.service:
-      name : apache2
-      state: restarted
-   
+    - name: Restart Apache Debian
+      ansible.builtin.service:
+        name : apache2
+        state: restarted
+      when: ansible_facts['os_family'] == "Debian"
+
+    - name: Restart Apache RedHat
+      ansible.builtin.service:
+        name : httpd
+        state: restarted
+      when: ansible_facts['os_family'] == "RedHat"
+ 

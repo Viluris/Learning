@@ -1,0 +1,34 @@
+---
+- name: Loops Playbook
+  hosts: MY_SERVERS
+  become: yes
+
+  tasks:
+    - name: Hello to All
+      debug:
+        msg: "Hello {{ item }}"
+      loop:
+            - "Vlad"
+            - "Seryoga"
+            - "Anton"
+            - "Pavel"
+
+    - name: Install some tools Debian
+      apt:
+        name: "{{ item }}"
+        state: latest
+      loop:
+       - tree
+       - mysql-client
+      when: ansible_facts['os_family'] == "Debian"
+
+    - name: Install some tools RedHat
+      yum:
+        name: "{{ item }}"
+        state: latest
+      loop:
+       - tree
+       - mariadb
+      when: ansible_facts['os_family'] == "RedHat"
+
+
